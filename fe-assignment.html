@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>기초대사량 계산기</title>
+
+  <style>
+    /*CSS로 디자인 입히기🦁*/
+        body {
+        background-color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        height: 100vh;
+        margin: 0;
+        font-family: sans-serif;
+        }
+
+        input, select, button {
+        display: block;
+        margin: 8px auto;
+        padding: 5px;
+        width: 180px;
+        }
+
+        button {
+        background-color: lightblue;
+        border: 1px solid lightgray;
+        cursor: pointer;
+        }
+
+        #result {
+        margin-top: 15px;
+        font-weight: bold;
+        }
+  </style>
+
+</head>
+
+<body>
+
+  <div>
+    <!--HTML 태그로 구조 만들기🦁-->
+     <h2>기초대사량 계산기</h2>
+      <p>키: <input type="number" id="height" placeholder="cm"></p>
+      <p>몸무게: <input type="number" id="weight" placeholder="kg"></p>
+      <p>나이: <input type="number" id="age" placeholder="세"></p>
+  
+     <p>성별: 
+       <select id="gender">
+        <option value="male">남성</option>
+        <option value="female">여성</option>
+       </select>
+     </p>
+
+    <button onclick="calculate()">계산하기</button>
+    <p id="result">결과: </p>
+   </div>
+
+  <script>
+    function calculate() {
+      const height = document.getElementById("height").value;
+      const weight = document.getElementById("weight").value;
+      const age = document.getElementById("age").value;
+      const gender = document.getElementById("gender").value;
+
+      let bmr;
+
+      if (gender === "male") {
+        bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+      } else {
+        bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+      }
+
+      document.getElementById("result").innerText =
+        "결과: " + Math.round(bmr) + " kcal";
+    }
+  </script>
+</body>
+</html>
